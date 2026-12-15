@@ -11,7 +11,7 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and 
 - Update the text, photo captions, social links and publications in `index.html`.
 - Change the layout in `assets/css/site.css`. The gallery and petal animations live in `assets/js/site.js`.
 - The portfolio and demos follow the device's color scheme by default. `assets/js/theme.js` applies a saved Light or Dark choice before the page renders. Choosing System clears that preference. The stylesheets pair colors with `light-dark()`.
-- Update the résumé text in `tools/resume.py`, then run `uv run tools/resume.py` and commit the resulting PDF in `output/pdf/`.
+- Edit the résumé in `tools/resume.tex`. With [Tectonic](https://tectonic-typesetting.github.io/) installed, run `uv run tools/resume.py`. The script checks that the résumé fits on one page before replacing the PDF in `output/pdf/`. Bump the version on both résumé links in `index.html` and commit the generated PDF with the source.
 - To replace the AI-restored commencement photo with the original, export a metadata-free WebP as `assets/img/commencement.webp` and update its dimensions and caption in `index.html`.
 
 ## Project demos

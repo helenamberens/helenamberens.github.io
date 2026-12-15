@@ -1,0 +1,85 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.4in,top=0.48in]{geometry}
+\usepackage[hidelinks,pdftitle={Helena M. Berens - Resume},pdfauthor={Helena M. Berens}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+
+\newcommand{\heading}[1]{%
+  \par\vspace{4pt}{\large\bfseries #1\par}\vspace{2pt}\hrule\vspace{2pt}}
+\newcommand{\entry}[3]{%
+  \par\vspace{2pt}{\normalsize\textbf{#1} \textbar{} #2\hfill #3\par}}
+\newcommand{\role}[2]{%
+  \textit{#1}\hfill #2\par}
+\newcommand{\point}[1]{%
+  \hangindent=13pt\makebox[13pt]{\textbullet}#1\par}
+
+\begin{document}
+\small
+{\centering
+  {\LARGE\bfseries Helena M. Berens\par}
+  \vspace{2pt}
+  Charlotte, NC \textbar{}
+  \href{https://www.linkedin.com/in/helena-berens-7b4050259/}{linkedin.com/in/helena-berens-7b4050259} \textbar{}
+  \href{https://github.com/hberens}{github.com/hberens}\par
+}
+
+\heading{Education}
+\entry{Georgia Institute of Technology (Georgia Tech)}{Atlanta, GA}{In progress}
+\role{Online Master of Science in Analytics (OMSA)}{}
+\entry{University of Notre Dame}{Notre Dame, IN}{May 2026}
+\role{Bachelor of Science, magna cum laude}{GPA: 3.95+}
+Major: Computer Science \textbar{} Minor: Ancient Greek\par
+
+\heading{Honors and Awards}
+\entry{Tau Beta Pi}{University of Notre Dame}{Fall 2025 - Present}
+\point{Inducted into the national engineering honor society in recognition of academic achievement and character.}
+\entry{Transformational Leaders Program}{University of Notre Dame}{May 2023 - May 2026}
+\point{Selected for a competitive program focused on leadership, academic achievement and service to marginalized communities.}
+
+\heading{Work Experience and Publications}
+\entry{Bank of America}{Charlotte, NC}{}
+\role{Quantitative Data Analyst}{June 2026 - Present}
+\point{Built a tracker that attributes changes in projected revenue, balance sheet items and net interest income (NII) to individual macroeconomic variables under baseline and stress scenarios.}
+\point{Develop and maintain R applications that run stress tests and help analysts review model results.}
+\point{Lead baseline and stress testing for equity swaps and analyze model outputs to assess risk and support model validation.}
+\vspace{2pt}
+\role{Quantitative Analyst Summer Intern}{May 2025 - August 2025}
+\point{Developed a statistical model in R to forecast commercial real estate loan growth and portfolio balances, helping the Model Risk Management team validate balance sheet models for the CFO and Treasury groups.}
+
+\entry{Academically Collaborative Engineering Spaces (ACES)}{University of Notre Dame}{August 2025 - May 2026}
+\role{Peer Mentor and Tutor}{}
+\point{Tutored students one-on-one across all six sophomore computer science courses.}
+
+\entry{Data Security and Privacy Lab}{Notre Dame, IN}{June 2024 - May 2026}
+\role{Undergraduate Research Assistant, Lattice-Based Cryptography}{}
+\point{Studied homomorphic encryption for privacy-preserving facial recognition and machine learning with Dr. Taeho Jung.}
+\point{Coauthored \href{https://petsymposium.org/popets/2025/popets-2025-0146.pdf}{“HyDia: FHE-based Facial Matching with Hybrid Approximations and Diagonalization,”} published in \textit{Proceedings on Privacy Enhancing Technologies} (2025).}
+\point{Coauthored \href{https://eprint.iacr.org/2025/2023}{“Select-Then-Compute: Encrypted Label Selection and Analytics over Distributed Datasets using FHE,”} presented at the \textit{Network and Distributed System Security Symposium} (2026). The team won the \href{https://www.ndss-symposium.org/ndss2026/}{Best Poster Presentation Award}.}
+
+\entry{College of Engineering}{Notre Dame, IN}{January 2024 - December 2025}
+\role{Teaching Assistant \textbar{} Theory of Computing, Discrete Mathematics, Principles of Computing and Fundamentals of Computing}{}
+\point{Held office hours and graded problem sets, proofs and exams for four undergraduate courses.}
+
+\heading{Leadership and Clubs}
+\entry{Resident Assistant}{University of Notre Dame}{May 2025 - May 2026}
+\point{Organized events, enforced hall policies and responded to residents' concerns and crises in Pasquerilla East Hall.}
+\entry{Women in Computer Science (WiCS)}{University of Notre Dame}{November 2025 - May 2026}
+\role{Board Member}{}
+\point{Planned monthly meetings, coordinated peer mentoring and organized professional development events for women in STEM.}
+
+\heading{Related Coursework and Projects}
+\entry{\href{https://github.com/hberens/encryption_algorithms}{Computer Security}}{University of Notre Dame}{February - May 2026}
+\point{Built a Python and Flask app that visualizes how AES, 3DES, RSA and the Vigenère cipher encrypt and decrypt files and text.}
+\entry{\href{https://github.com/hberens/theory_project1_hberens}{Theory of Computing}}{University of Notre Dame}{October 2024}
+\point{Built a SAT solver in Python using the DPLL backtracking algorithm and plotted its runtime across test cases.}
+\point{Wrote a Python simulator to trace paths through a nondeterministic Turing machine and test whether it accepts a string.}
+\entry{Operating Systems}{University of Notre Dame}{September - November 2024}
+\point{Implemented a multicore shell process queue, a file system and custom malloc and free functions in C. Built a publish/subscribe messaging client using POSIX threads and network sockets.}
+\entry{\href{https://github.com/hberens/web_dev_project/tree/main/feature4/src}{Modern Web Development}}{University of Notre Dame}{January - May 2025}
+\point{Built a full-stack digital library in JavaScript and React with authenticated accounts, search, sorting, reviews and favorites.}
+
+\heading{Technical and Language Skills}
+\textbf{Technical:} Python, C, R, C++, MATLAB, Linux, Unix shell, RISC-V, OpenFHE, Kubernetes, Microsoft 365, HTML, CSS, JavaScript, React, Java, Clojure, Django, Excel, cryptography, Jira, SOLIDWORKS, Maya, GitHub, DaVinci Resolve\par
+\textbf{Languages:} Spanish (conversational, reading and writing), Ancient Greek (reading and writing)\par
+\end{document}
