@@ -23,6 +23,6 @@ The homepage flower in `assets/js/bloom.js` uses projected curves and points on 
 
 The research chart in `assets/js/charts.js` compares server computation times for membership queries over 32,768 subjects. Values are from Table 12 of [HyDia](https://petsymposium.org/popets/2025/popets-2025-0146.pdf#page=18) by Samuel Martin, Nirajan Koirala, Helena Berens, Thomas Rozgonyi, Micah Brody and Taeho Jung, PoPETs 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Lines connect the measured points.
 
-The link preview image uses the GitHub Pages URL on adamruns.com. Update og:image in `index.html` if the domain changes.
+The live site is [helenamberens.github.io](https://helenamberens.github.io/). Update `og:image` in `index.html` if the domain changes.
 
 Font licenses for Nunito, Parisienne and DM Sans are included in `assets/fonts/`.
