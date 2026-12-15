@@ -107,6 +107,7 @@ nav a::after {
 nav a[aria-current]::after, nav a:hover::after { transform: scaleX(1); }
 .contact-link { justify-self: end; min-height: 2.9em; padding-inline: 1.38em; background: #ffffff40; font-size: .9rem; border-color: #aaa2ce; }
 .contact-link svg { width: 1em; }
+.contact-link[aria-current] { color: var(--purple); background: #efecff; }
 .menu { display: none; }
 
 /* Hero */
@@ -375,14 +376,15 @@ footer p { max-width: 478px; margin: 18px auto 26px; }
   :root { --header: 72px; font-size: 16px; }
   .nav-wrap { display: flex; gap: 16px; }
   .contact-link { font-size: .86rem; margin-left: auto; min-height: 2.95em; padding-inline: 1.2em; }
-  .menu:not([hidden]) { display: grid; align-content: center; gap: 6px; width: 43px; height: 44px; justify-items: center; margin-right: -9px; }
+  .menu:not([hidden]) { display: grid; align-content: center; gap: 6px; width: 44px; height: 44px; justify-items: center; margin-right: -9px; touch-action: manipulation; }
   .menu span { width: 23px; height: 1.5px; background: var(--ink); transition: transform .25s; }
   .menu-open .menu span:first-child { transform: translateY(3.75px) rotate(45deg); }
   .menu-open .menu span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
   nav { position: absolute; top: 100%; left: 0; right: 0; justify-content: center; gap: 5vw; padding-bottom: 10px; }
   .js nav { display: none; }
-  .menu-open nav { display: grid; max-height: calc(100svh - var(--header)); overflow-y: auto; background: #fffcfb; padding: 10px 6% 36px; gap: 0; text-align: center; box-shadow: 0 18px 26px -24px #3e205474; }
-  .menu-open nav a { padding: 14px 0; font: 620 1.42rem var(--display); }
+  .menu-open nav { display: block; max-height: calc(100svh - var(--header)); overflow-y: auto; overscroll-behavior: contain; background: #fdfcff; padding: 8px 0 18px; text-align: center; box-shadow: 0 18px 26px -24px #3e205474; }
+  .menu-open nav a { display: block; padding: 14px 0; font: 620 1.42rem var(--display); touch-action: manipulation; }
+  .menu-open nav a[aria-current] { color: var(--purple); background: #f3f1fd; }
   nav a::after { display: none; }
   .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 26px; padding: 52px 0 32px; }
   .location, .hero .actions { justify-content: center; }

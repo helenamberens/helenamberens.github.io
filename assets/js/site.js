@@ -13,17 +13,21 @@ function showMenu(open) {
   menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
 }
 
-menu.addEventListener('click', () => {
+menu.addEventListener('click', event => {
   const open = !header.classList.contains('menu-open');
   showMenu(open);
-  if (open) nav.querySelector('a').focus({ preventScroll: true });
+  if (open && event.detail === 0) nav.querySelector('a').focus({ preventScroll: true });
 });
 
-document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) showMenu(false);
-});
-header.addEventListener('focusout', event => {
-  if (!header.contains(event.relatedTarget)) showMenu(false);
+// Safari can blur a link before delivering the tap. Keep the menu in
+// place until a link activates or focus actually moves outside the header.
+function closeOutside(event) {
+  if (header.classList.contains('menu-open') && !header.contains(event.target)) showMenu(false);
+}
+document.addEventListener('pointerdown', closeOutside);
+document.addEventListener('focusin', closeOutside);
+header.addEventListener('click', event => {
+  if (event.target.closest('a')) showMenu(false);
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && header.classList.contains('menu-open')) {
@@ -33,12 +37,16 @@ document.addEventListener('keydown', event => {
 });
 matchMedia('(min-width: 761px)').addEventListener('change', () => showMenu(false));
 
-const sections = Array.from(nav.querySelectorAll('a'), link => ({
+const sections = Array.from(header.querySelectorAll('nav a, .contact-link'), link => ({
   link, section: document.querySelector(link.hash)
 }));
 function updateNavigation() {
   header.classList.toggle('scrolled', scrollY > 28);
-  const active = sections.findLast(item => item.section.getBoundingClientRect().top < innerHeight * .35);
+  const atBottom = scrollY + innerHeight >= root.scrollHeight - 2;
+  let active;
+  for (const item of sections) {
+    if (atBottom || item.section.getBoundingClientRect().top < innerHeight * .35) active = item;
+  }
   for (const item of sections) {
     if (item === active) item.link.setAttribute('aria-current', 'location');
     else item.link.removeAttribute('aria-current');
