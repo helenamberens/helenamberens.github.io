@@ -86,7 +86,7 @@ text(x + 18, "github.com/hberens", "Bold", 10, violet, "https://github.com/hbere
 y -= 13
 section("Experience")
 item("Quantitative Data Analyst  /  Bank of America", "2026 - Present",
-     "Build R applications for running and reviewing financial stress tests. Analyze equity swap model outputs under baseline and stressed conditions to assess risk and validate models.")
+     "Built a tracker that attributes changes in projected revenue, balance sheet items and net interest income (NII) to macroeconomic variables under baseline and stress scenarios. Develop R applications for stress testing and analyze equity swap model outputs to assess risk and support model validation.")
 item("Quantitative Analyst Intern  /  Bank of America", "Summer 2025",
      "Built a forecasting model in R to project commercial real estate loan growth and portfolio balances for the team validating balance sheet models.")
 item("Undergraduate Research Assistant  /  Data Security and Privacy Lab", "2024 - 2026",

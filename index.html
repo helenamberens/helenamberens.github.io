@@ -3,22 +3,22 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Helena M. Berens — Quantitative Analyst &amp; Cryptography Researcher</title>
-    <meta name="description" content="Helena Berens is a quantitative analyst in Charlotte, NC. Explore her work in financial modeling, privacy-preserving computation and computer science education at Notre Dame.">
+    <title>Helena M. Berens — Quantitative Data Analyst &amp; Cryptography Researcher</title>
+    <meta name="description" content="Helena Berens is a quantitative data analyst at Bank of America in Charlotte, NC. Explore her work in financial stress testing and applied cryptography.">
     <meta name="theme-color" content="#fbf8ff">
     <meta property="og:title" content="Helena M. Berens">
-    <meta property="og:description" content="Quantitative analysis, applied cryptography and a little Ancient Greek.">
+    <meta property="og:description" content="Financial stress testing at Bank of America and applied cryptography research at Notre Dame.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://helenamberens.github.io/assets/img/preview.jpg">
-    <meta property="og:image:alt" content="Helena Berens, quantitative analyst, alongside a geometric bloom">
+    <meta property="og:image" content="https://helenamberens.github.io/assets/img/preview.jpg?v=3">
+    <meta property="og:image:alt" content="Helena Berens, quantitative data analyst at Bank of America, alongside a geometric bloom">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/webp" href="assets/img/forget-me-not.webp">
     <link rel="preload" href="assets/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/parisienne-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=2">
+    <link rel="stylesheet" href="assets/css/site.css?v=3">
     <script src="assets/js/site.js?v=2" defer></script>
     <script src="assets/js/charts.js?v=2" defer></script>
-    <script src="assets/js/bloom.js" defer></script>
+    <script src="assets/js/bloom.js?v=3" defer></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
@@ -58,20 +58,17 @@
           <div class="intro">
             <p class="location label"><svg aria-hidden="true"><use href="#pin"/></svg> Charlotte, NC</p>
             <h1 id="name">Helena <em>Berens</em></h1>
-            <p class="role">Quantitative Analyst</p>
-            <p class="summary">I build tools for financial stress tests at Bank of America. At Notre Dame, I researched how to analyze encrypted data.</p>
+            <p class="role">Quantitative Data Analyst</p>
+            <p class="summary">At Bank of America, I build stress testing tools that show how changes in the economy affect financial forecasts.</p>
             <div class="actions">
-              <a href="#research" class="button primary">View research <svg aria-hidden="true"><use href="#down"/></svg></a>
-              <a href="output/pdf/Helena-Berens-Resume.pdf" target="_blank" rel="noopener" class="button secondary" aria-label="View résumé (opens PDF in new tab)"><svg aria-hidden="true"><use href="#doc"/></svg> Résumé</a>
+              <a href="#experience" class="button primary">View experience <svg aria-hidden="true"><use href="#down"/></svg></a>
+              <a href="output/pdf/Helena-Berens-Resume.pdf?v=3" target="_blank" rel="noopener" class="button secondary" aria-label="View résumé (opens PDF in new tab)"><svg aria-hidden="true"><use href="#doc"/></svg> Résumé</a>
               <a class="social" href="https://github.com/hberens" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
               <a class="social" href="https://www.linkedin.com/in/helena-berens-7b4050259/" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
             </div>
           </div>
           <div class="kinetic">
             <canvas id="flower" width="1160" height="1040" aria-hidden="true"></canvas>
-            <button class="motion" aria-label="Pause animation" title="Pause animation" hidden>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>
-            </button>
           </div>
         </div>
       </section>
@@ -99,7 +96,7 @@
         <div class="bio">
           <p class="label"><span>01</span> About me</p>
           <h2 id="about-title">Hi, I’m <em>Helena.</em></h2>
-          <p>I’m based in Charlotte, North Carolina, where I write R applications and test how equity swap models respond to changes in the market.</p>
+          <p>I’m based in Charlotte, North Carolina. I first joined Bank of America as a summer intern in 2025, when I built a model in R to forecast growth in commercial real estate loans.</p>
           <p>At the University of Notre Dame, I studied computer science and minored in Ancient Greek. In the Data Security and Privacy Lab, I spent two years exploring how to analyze sensitive data without revealing it to the people running the calculations.</p>
           <p>I graduated <em>magna cum laude</em> in 2026 and was inducted into Tau Beta Pi, the engineering honor society.</p>
           <div class="link-list">
@@ -172,7 +169,7 @@
         <div class="side-heading">
           <p class="label"><span>03</span> Work &amp; teaching</p>
           <h2 id="experience-title">Experience</h2>
-          <a class="text-link" href="output/pdf/Helena-Berens-Resume.pdf" download>Download résumé <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="text-link" href="output/pdf/Helena-Berens-Resume.pdf?v=3" download>Download résumé <svg aria-hidden="true"><use href="#down"/></svg></a>
           <div class="corner" aria-hidden="true">
             <img class="sprig" src="assets/img/lupine.webp" alt="">
             <img class="bloom" src="assets/img/forget-me-not.webp" alt="">
@@ -181,7 +178,8 @@
         <div class="roles">
           <details open>
             <summary><span class="label">2026 – Present</span><span class="job">Quantitative Data Analyst</span>Bank of America</summary>
-            <p>I build and maintain R applications for financial stress tests. I also compare model outputs for equity swaps under baseline and stressed market conditions.</p>
+            <p>I built a <strong>macroeconomic attribution tracker</strong> for baseline and stress scenarios. It shows how much each variable contributes to changes in projected revenue, balance sheet items and net interest income (NII).</p>
+            <p>I also build and maintain R applications for stress testing. For equity swaps, I compare model outputs under different market conditions to assess risk and help validate the models.</p>
           </details>
           <details>
             <summary><span class="label">Summer 2025</span><span class="job">Quantitative Analyst Intern</span>Bank of America</summary>

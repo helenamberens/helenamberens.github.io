@@ -19,7 +19,7 @@ Each project links to a standalone browser demo under `demos/` and opens in a di
 
 ## Visualizations
 
-The homepage flower in `assets/js/bloom.js` uses projected curves and points on a canvas. It follows pointer movement, can be paused, and starts still when the visitor prefers reduced motion.
+The homepage flower in `assets/js/bloom.js` uses projected curves and points on a canvas. It opens over 4.5 seconds when it enters view, then responds to pointer movement. It stays still when the visitor prefers reduced motion.
 
 The research chart in `assets/js/charts.js` compares server computation times for membership queries over 32,768 subjects. Values are from Table 12 of [HyDia](https://petsymposium.org/popets/2025/popets-2025-0146.pdf#page=18) by Samuel Martin, Nirajan Koirala, Helena Berens, Thomas Rozgonyi, Micah Brody and Taeho Jung, PoPETs 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Lines connect the measured points.
 

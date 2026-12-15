@@ -3,14 +3,14 @@
 (() => {
   const canvas = document.querySelector('#flower');
   const ctx = canvas.getContext('2d');
-  const toggle = document.querySelector('.motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const {PI, sin, cos} = Math;
   const turns = 2 * PI;
   const ink = ['#6046bb', '#8a53cf', '#6372df', '#4197d8'];
   const target = {x: 0, y: 0};
-  let xTilt = 0, yTilt = 0, seconds = 0, lastFrame = 0;
-  let visible = true, paused = reduced.matches, frame;
+  const duration = 4500;
+  let xTilt = 0, yTilt = 0, start = 0, lastFrame = 0;
+  let visible = !('IntersectionObserver' in window), frame = null;
 
   function point(x, y, radius, color) {
     ctx.beginPath();
@@ -109,39 +109,50 @@
     ctx.restore();
   }
 
+  function requestFrame() {
+    if (frame === null && visible && !document.hidden && !reduced.matches) {
+      frame = requestAnimationFrame(animate);
+    }
+  }
+
+  // Open once on entry, then render only while following the pointer.
   function animate(now) {
-    frame = requestAnimationFrame(animate);
-    if (now - lastFrame < 32) return;
-    seconds += Math.min(60, now - lastFrame) / 1000;
+    frame = null;
+    if (now - lastFrame < 32) return requestFrame();
     lastFrame = now;
-    xTilt += (target.x - xTilt) * .08;
-    yTilt += (target.y - yTilt) * .08;
-    draw(seconds);
+    const progress = Math.min(1, (now - start) / duration);
+    xTilt += (target.x - xTilt) * .15;
+    yTilt += (target.y - yTilt) * .15;
+    draw(.3 - 3.6 * (1 - progress) ** 2);
+    if (progress < 1 || Math.abs(target.x - xTilt) + Math.abs(target.y - yTilt) > .001) requestFrame();
   }
 
   function update() {
     cancelAnimationFrame(frame);
-    if (!paused && visible && !document.hidden) frame = requestAnimationFrame(animate);
-    const action = paused ? 'Play animation' : 'Pause animation';
-    toggle.title = action;
-    toggle.setAttribute('aria-label', action);
-    toggle.querySelector('path').setAttribute('d', paused ? 'M7 5 L18 12 7 19Z' : 'M9 6v12M15 6v12');
+    frame = null;
+    xTilt = yTilt = target.x = target.y = 0;
+    if (reduced.matches) draw(.3);
+    requestFrame();
   }
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => { paused = !paused; update(); });
   canvas.addEventListener('pointermove', event => {
+    if (reduced.matches || event.pointerType === 'touch') return;
     target.x = 2 * event.offsetX / canvas.clientWidth - 1;
     target.y = 2 * event.offsetY / canvas.clientHeight - 1;
+    requestFrame();
   });
-  canvas.addEventListener('pointerleave', () => { target.x = target.y = 0; });
-  reduced.addEventListener('change', event => { paused = event.matches; update(); });
+  canvas.addEventListener('pointerleave', () => {
+    target.x = target.y = 0;
+    requestFrame();
+  });
+  reduced.addEventListener('change', update);
   document.addEventListener('visibilitychange', update);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible) start = performance.now();
       update();
     }).observe(canvas);
   }
-  draw(0);
+  start = performance.now();
   update();
 })();
