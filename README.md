@@ -1,6 +1,6 @@
 # Helena M. Berens
 
-Personal website with a research portfolio, graduation photos and a public résumé. GitHub Pages serves the root of `main`. The site is plain HTML, CSS and JavaScript with locally hosted fonts. There is no build step.
+Personal website with professional experience, a research portfolio, portraits and a public résumé. GitHub Pages serves the root of `main`. The site is plain HTML, CSS and JavaScript with locally hosted fonts. There is no build step.
 
 ## Preview
 
@@ -15,7 +15,7 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and 
 
 ## Project demos
 
-Each project links to a standalone browser demo under `demos/` and opens in a dialog on the portfolio. These small JavaScript examples illustrate the original projects linked on GitHub. The library stores favorites and reviews locally. The historical cipher is for learning with sample text.
+Each project links to a standalone browser demo under `demos/` and opens in a dialog on the portfolio. These small JavaScript examples illustrate the original projects linked on GitHub. The library stores favorites and reviews locally. The historical cipher is for learning with sample text. The logic solver waits for the reader to advance each step unless they choose Auto.
 
 ## Visualizations
 

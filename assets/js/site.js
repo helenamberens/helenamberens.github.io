@@ -124,29 +124,47 @@ if ('IntersectionObserver' in window && 'animate' in Element.prototype) {
 const photos = document.querySelector('.photos');
 const controls = document.querySelector('.gallery-controls');
 const slides = Array.from(photos.children);
-const currentPhoto = () => Math.round(photos.scrollLeft / photos.clientWidth);
-function movePhoto(step) {
-  const next = (currentPhoto() + step + slides.length) % slides.length;
-  photos.scrollTo({ left: slides[next].offsetLeft - slides[0].offsetLeft, behavior: prefersStill.matches ? 'instant' : 'smooth' });
+const thumbnails = controls.querySelector('.thumbnails');
+const caption = controls.querySelector('[aria-live]');
+const currentPhoto = () => Math.max(0, Math.min(slides.length - 1, Math.round(photos.scrollLeft / photos.clientWidth)));
+function showPhoto(index) {
+  const next = (index + slides.length) % slides.length;
+  photos.scrollTo({ left: next * photos.clientWidth, behavior: prefersStill.matches ? 'instant' : 'smooth' });
 }
-controls.hidden = false;
-controls.firstElementChild.addEventListener('click', () => movePhoto(-1));
-controls.lastElementChild.addEventListener('click', () => movePhoto(1));
-photos.addEventListener('scroll', () => {
-  const slide = slides[currentPhoto()];
-  const caption = controls.querySelector('span');
-  if (slide && caption.textContent !== slide.dataset.caption) caption.textContent = slide.dataset.caption;
+slides.forEach((slide, index) => {
+  const button = document.createElement('button');
+  button.setAttribute('aria-label', 'Show photo ' + (index + 1) + ' of ' + slides.length + ', ' + slide.dataset.caption);
+  const image = new Image();
+  image.src = slide.src;
+  image.alt = '';
+  button.append(image);
+  button.addEventListener('click', () => showPhoto(index));
+  thumbnails.append(button);
 });
+function updatePhoto() {
+  const index = currentPhoto();
+  if (thumbnails.children[index].hasAttribute('aria-current')) return;
+  thumbnails.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  thumbnails.children[index].setAttribute('aria-current', 'true');
+  caption.textContent = slides[index].dataset.caption;
+}
+controls.firstElementChild.addEventListener('click', () => showPhoto(currentPhoto() - 1));
+controls.lastElementChild.addEventListener('click', () => showPhoto(currentPhoto() + 1));
+photos.addEventListener('scroll', updatePhoto);
+updatePhoto();
+controls.hidden = false;
 
 // Each demo also works as a standalone link, including without a dialog.
 const demo = document.querySelector('#demo');
 const frame = demo.querySelector('iframe');
 const closeDemo = () => demo.close();
 for (const link of document.querySelectorAll('.launch')) {
+  const title = link.querySelector('h3').textContent;
+  link.setAttribute('aria-label', 'Try demo, ' + title);
+  if (demo.showModal) link.setAttribute('aria-haspopup', 'dialog');
   link.addEventListener('click', event => {
     if (!demo.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const title = link.querySelector('h3').textContent;
     document.querySelector('#demo-title').textContent = title;
     demo.querySelector('a').href = link.href;
     frame.title = title + ' demo';

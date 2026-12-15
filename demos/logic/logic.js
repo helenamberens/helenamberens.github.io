@@ -54,11 +54,17 @@ const inputs = document.querySelector('#inputs');
 const wires = document.querySelectorAll('.traces path');
 const rows = document.querySelector('#rows');
 const solve = document.querySelector('#solve');
+const actions = document.querySelector('#actions');
+const walkthrough = document.querySelector('#walkthrough');
+const advance = document.querySelector('#advance');
+const auto = document.querySelector('#auto');
 const count = document.querySelector('#count');
 const title = document.querySelector('#title');
 const explanation = document.querySelector('#explanation');
 let index = 0;
 let clauses;
+let trace;
+let position;
 let timer;
 let values;
 
@@ -95,11 +101,18 @@ function render(nextValues, heading, copy) {
     : 'DPLL tries a switch setting, follows any forced choices and backtracks if two clauses disagree.');
 }
 
-function stop() {
-  clearTimeout(timer);
+function stopAuto() {
+  clearInterval(timer);
   timer = undefined;
-  solve.textContent = 'Solve with DPLL';
-  solve.parentElement.classList.remove('running');
+  auto.setAttribute('aria-pressed', 'false');
+}
+
+function stop() {
+  stopAuto();
+  const returnFocus = walkthrough.contains(document.activeElement);
+  walkthrough.hidden = true;
+  actions.hidden = false;
+  if (returnFocus) solve.focus({ preventScroll: true });
 }
 
 function reset() {
@@ -131,27 +144,50 @@ for (let i = 0; i < 4; i++) {
   inputs.append(button);
 }
 
+function finish() {
+  stop();
+  const first = clauses[0][0];
+  render(trace.solution, 'Solved by DPLL', describe(first) + ' forces contradictory settings for ' + nameOf(clauses[1][1])
+    + '. With ' + describe(-first) + ', the other three choices are forced.');
+}
+
+function showStep(i) {
+  if (i === trace.steps.length) return finish();
+  position = i;
+  const step = trace.steps[i];
+  advance.textContent = i === trace.steps.length - 1 ? 'Finish' : 'Next step';
+  document.querySelector('#previous').disabled = i === 0;
+  render(step.values, 'DPLL · Step ' + (i + 1) + ' of ' + trace.steps.length, step.message);
+}
+
 solve.addEventListener('click', () => {
-  const {solution, steps} = dpll(clauses);
-  function finish() {
-    stop();
-    const first = clauses[0][0];
-    render(solution, 'Solved by DPLL', describe(first) + ' forces contradictory settings for ' + nameOf(clauses[1][1])
-      + '. With ' + describe(-first) + ', the other three choices are forced.');
+  trace = dpll(clauses);
+  actions.hidden = true;
+  walkthrough.hidden = false;
+  showStep(0);
+  advance.focus({ preventScroll: true });
+  const notes = document.querySelector('aside');
+  if (notes.getBoundingClientRect().bottom > innerHeight) {
+    window.scrollTo(0, document.querySelector('.board').offsetTop - 8);
   }
-  if (timer !== undefined) return finish();
-  let current = 0;
-  solve.textContent = 'Skip to answer';
-  solve.parentElement.classList.add('running');
-  function advance() {
-    if (current === steps.length) return finish();
-    const step = steps[current++];
-    render(step.values, 'DPLL · Step ' + current + ' of ' + steps.length, step.message);
-    timer = setTimeout(advance, 1350);
-  }
-  advance();
 });
 
+document.querySelector('#previous').addEventListener('click', () => {
+  stopAuto();
+  showStep(position - 1);
+  if (position === 0) advance.focus({ preventScroll: true });
+});
+advance.addEventListener('click', () => {
+  stopAuto();
+  showStep(position + 1);
+});
+auto.addEventListener('click', () => {
+  if (timer !== undefined) return stopAuto();
+  auto.setAttribute('aria-pressed', 'true');
+  timer = setInterval(() => showStep(position + 1), 4000);
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopAuto(); });
+document.querySelector('#answer').addEventListener('click', finish);
 document.querySelector('#reset').addEventListener('click', reset);
 document.querySelector('#next').addEventListener('click', () => { index++; reset(); });
 reset();

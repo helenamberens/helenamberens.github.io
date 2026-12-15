@@ -15,9 +15,9 @@
     <link rel="icon" type="image/webp" href="assets/img/forget-me-not.webp">
     <link rel="preload" href="assets/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/parisienne-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=4">
-    <script src="assets/js/site.js?v=4" defer></script>
-    <script src="assets/js/charts.js?v=2" defer></script>
+    <link rel="stylesheet" href="assets/css/site.css?v=6">
+    <script src="assets/js/site.js?v=6" defer></script>
+    <script src="assets/js/charts.js?v=6" defer></script>
     <script src="assets/js/bloom.js?v=3" defer></script>
   </head>
   <body>
@@ -43,8 +43,8 @@
         <a class="monogram" href="#home" aria-label="Helena Berens, home">HB<img class="bloom" alt="" width="29" height="28" src="assets/img/forget-me-not.webp"></a>
         <nav id="navigation" aria-label="Main">
           <a href="#about">About</a>
-          <a href="#research">Research</a>
           <a href="#experience">Experience</a>
+          <a href="#research">Research</a>
           <a href="#projects">Projects</a>
         </nav>
         <a href="#contact" class="contact-link button secondary">Get in touch <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -74,9 +74,10 @@
       </section>
 
       <section id="about" class="content about" aria-labelledby="about-title">
-        <div class="portrait" role="region" aria-label="Notre Dame graduation photos" aria-roledescription="carousel">
+        <div class="portrait" role="region" aria-label="Helena’s portraits" aria-roledescription="carousel">
           <div class="album">
-            <div class="photos" tabindex="0" aria-label="Graduation photos" role="group">
+            <div class="photos" tabindex="0" aria-label="Headshot and graduation photos" role="group">
+              <img src="assets/img/headshot.webp" width="800" height="800" data-caption="Professional headshot" alt="Helena Berens in a black blazer">
               <img src="assets/img/graduation.webp" width="1000" height="1500" loading="lazy" data-caption="Class of 2026" alt="Helena in her graduation stole by the campus columns">
               <img src="assets/img/golden-dome.webp" width="1080" height="1440" loading="lazy" data-caption="The Golden Dome" alt="Helena in her cap and gown in front of Notre Dame’s Golden Dome">
               <img src="assets/img/commencement.webp" width="1104" height="1425" loading="lazy" data-caption="Commencement" alt="Helena receiving her diploma at commencement">
@@ -89,7 +90,8 @@
           </div>
           <div class="gallery-controls" hidden>
             <button aria-label="Previous photo"><svg aria-hidden="true"><use href="#down"/></svg></button>
-            <span aria-live="polite" aria-atomic="true">Class of 2026</span>
+            <div class="thumbnails"></div>
+            <span class="sr-only" aria-live="polite" aria-atomic="true">Professional headshot</span>
             <button aria-label="Next photo"><svg aria-hidden="true"><use href="#down"/></svg></button>
           </div>
         </div>
@@ -106,10 +108,45 @@
         </div>
       </section>
 
+      <section class="content experience" id="experience" aria-labelledby="experience-title">
+        <div class="side-heading">
+          <p class="label"><span>02</span> Work &amp; teaching</p>
+          <h2 id="experience-title">Experience</h2>
+          <a class="text-link" href="output/pdf/Helena-Berens-Resume.pdf?v=3" download>Download résumé <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <div class="corner" aria-hidden="true">
+            <img class="sprig" src="assets/img/lupine.webp" alt="">
+            <img class="bloom" src="assets/img/forget-me-not.webp" alt="">
+          </div>
+        </div>
+        <div class="roles">
+          <details open>
+            <summary><span class="label">2026 – Present</span><span class="job">Quantitative Data Analyst</span>Bank of America</summary>
+            <p>I built a <strong>macroeconomic attribution tracker</strong> for baseline and stress scenarios. It shows how much each variable contributes to changes in projected revenue, balance sheet items and net interest income (NII).</p>
+            <p>I also build and maintain R applications for stress testing. For equity swaps, I compare model outputs under different market conditions to assess risk and help validate the models.</p>
+          </details>
+          <details>
+            <summary><span class="label">Summer 2025</span><span class="job">Quantitative Analyst Intern</span>Bank of America</summary>
+            <p>I built a forecasting model in R to estimate growth in commercial real estate loans and predict portfolio balances. The model helped the team validate its balance sheet forecasts.</p>
+          </details>
+          <details>
+            <summary><span class="label">2024 – 2026</span><span class="job">Undergraduate Research Assistant</span>Data Security and Privacy Lab, Notre Dame</summary>
+            <p>I studied lattice-based cryptography and worked on encrypted facial matching and analytics. Our team published papers at PETS and NDSS.</p>
+          </details>
+          <details>
+            <summary><span class="label">2024 – 2026</span><span class="job">Teaching Assistant &amp; Tutor</span>College of Engineering, Notre Dame</summary>
+            <p>I held office hours and graded proofs and assignments for four computing courses. As an ACES peer tutor, I worked one-on-one with students in all six sophomore computer science courses.</p>
+          </details>
+          <details>
+            <summary><span class="label">2025 – 2026</span><span class="job">Campus Leadership</span>University of Notre Dame</summary>
+            <p>I served as a resident assistant in Pasquerilla East Hall and helped organize peer mentoring and career events as a board member of Women in Computer Science.</p>
+          </details>
+        </div>
+      </section>
+
       <section id="research" class="research" aria-labelledby="research-title">
         <div class="content">
           <div class="section-heading">
-            <p class="label"><span>02</span> Applied cryptography</p>
+            <p class="label"><span>03</span> Applied cryptography</p>
             <h2 id="research-title">Research <em>&amp; publications</em></h2>
             <p>Most software has to decrypt data before it can use it. I coauthored two papers with Dr. Taeho Jung’s team on fully homomorphic encryption (FHE), which lets a computer do the math while the data stays encrypted.</p>
           </div>
@@ -148,55 +185,22 @@
             <div>
               <p class="label">HyDia / Benchmark</p>
               <h3>Encrypted search time</h3>
-              <p>We timed a search across 32,768 people. With eight CPU cores, HyDia took 11.9 seconds and an earlier method, HERS, took 21.8. Move the slider to see what changed as we added computing power.</p>
+              <p>We timed a search across 32,768 people. With eight CPU cores, HyDia took 11.9 seconds and an earlier method, HERS, took 21.8. Choose a core count to compare the two methods.</p>
               <a class="text-link" href="https://petsymposium.org/popets/2025/popets-2025-0146.pdf#page=18">HyDia, Table 12 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
             <div class="plot">
-              <div class="readout">
-                <output id="cores" for="core-step">8 cores</output>
-                <span>HyDia <output id="hydia" for="core-step">11.9 s</output></span>
-                <span>HERS <output id="hers" for="core-step">21.8 s</output></span>
+              <div class="readout" role="status" aria-atomic="true">
+                <b id="cores">8 cores</b>
+                <span>HyDia <b id="hydia">11.9 s</b></span>
+                <span>HERS <b id="hers">21.8 s</b></span>
               </div>
               <svg id="runtime" viewBox="0 0 440 180" role="img" aria-label="Membership query server time in seconds by CPU core count. HyDia is faster than HERS at every measured core count."></svg>
-              <label for="core-step">CPU cores</label>
-              <input id="core-step" type="range" min="2" max="48" value="8" step="1">
+              <fieldset class="core-picker">
+                <legend>CPU cores</legend>
+                <div class="core-options"></div>
+              </fieldset>
             </div>
           </figure>
-        </div>
-      </section>
-
-      <section class="content experience" id="experience" aria-labelledby="experience-title">
-        <div class="side-heading">
-          <p class="label"><span>03</span> Work &amp; teaching</p>
-          <h2 id="experience-title">Experience</h2>
-          <a class="text-link" href="output/pdf/Helena-Berens-Resume.pdf?v=3" download>Download résumé <svg aria-hidden="true"><use href="#down"/></svg></a>
-          <div class="corner" aria-hidden="true">
-            <img class="sprig" src="assets/img/lupine.webp" alt="">
-            <img class="bloom" src="assets/img/forget-me-not.webp" alt="">
-          </div>
-        </div>
-        <div class="roles">
-          <details open>
-            <summary><span class="label">2026 – Present</span><span class="job">Quantitative Data Analyst</span>Bank of America</summary>
-            <p>I built a <strong>macroeconomic attribution tracker</strong> for baseline and stress scenarios. It shows how much each variable contributes to changes in projected revenue, balance sheet items and net interest income (NII).</p>
-            <p>I also build and maintain R applications for stress testing. For equity swaps, I compare model outputs under different market conditions to assess risk and help validate the models.</p>
-          </details>
-          <details>
-            <summary><span class="label">Summer 2025</span><span class="job">Quantitative Analyst Intern</span>Bank of America</summary>
-            <p>I built a forecasting model in R to estimate growth in commercial real estate loans and predict portfolio balances. The model helped the team validate its balance sheet forecasts.</p>
-          </details>
-          <details>
-            <summary><span class="label">2024 – 2026</span><span class="job">Undergraduate Research Assistant</span>Data Security and Privacy Lab, Notre Dame</summary>
-            <p>I studied lattice-based cryptography and worked on encrypted facial matching and analytics. Our team published papers at PETS and NDSS.</p>
-          </details>
-          <details>
-            <summary><span class="label">2024 – 2026</span><span class="job">Teaching Assistant &amp; Tutor</span>College of Engineering, Notre Dame</summary>
-            <p>I held office hours and graded proofs and assignments for four computing courses. As an ACES peer tutor, I worked one-on-one with students in all six sophomore computer science courses.</p>
-          </details>
-          <details>
-            <summary><span class="label">2025 – 2026</span><span class="job">Campus Leadership</span>University of Notre Dame</summary>
-            <p>I served as a resident assistant in Pasquerilla East Hall and helped organize peer mentoring and career events as a board member of Women in Computer Science.</p>
-          </details>
         </div>
       </section>
 

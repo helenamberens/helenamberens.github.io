@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Logic switchboard · SAT solver demo</title>
-  <link href="logic.css" rel="stylesheet">
-  <script src="logic.js" defer></script>
+  <link href="logic.css?v=3" rel="stylesheet">
+  <script src="logic.js?v=3" defer></script>
 </head>
 <body>
   <main>
@@ -29,10 +29,16 @@
             <path d="M350 0v15l-25 25h-84l-16 16v4"/>
           </svg>
         </div>
-        <div class="controls">
+        <div class="controls" id="actions">
           <button id="solve" class="primary" type="button">Solve with DPLL</button>
           <button id="reset" type="button">Reset</button>
           <button id="next" type="button">New puzzle</button>
+        </div>
+        <div class="controls" id="walkthrough" hidden>
+          <button id="previous" type="button" aria-label="Back one step">Back</button>
+          <button id="advance" type="button" class="primary">Next step</button>
+          <button id="auto" type="button" aria-label="Autoplay steps" aria-pressed="false">Auto</button>
+          <button id="answer" type="button" aria-label="Show answer">Answer</button>
         </div>
       </section>
       <section class="rules" aria-labelledby="clauses">
@@ -48,9 +54,9 @@
         <path d="M4 4v16M20 4v4a4 4 0 0 1-4 4H8a4 4 0 0 0-4 4"/>
         <circle cx="4" cy="4" r="2.4"/><circle cx="4" cy="20" r="2.4"/><circle cx="20" cy="4" r="2.4"/>
       </svg>
-      <div>
+      <div aria-live="polite" aria-atomic="true">
         <h2 id="title">How DPLL works</h2>
-        <p id="explanation" aria-live="polite">DPLL tries a switch setting, follows any forced choices and backtracks if two clauses disagree.</p>
+        <p id="explanation">DPLL tries a switch setting, follows any forced choices and backtracks if two clauses disagree.</p>
       </div>
     </aside>
   </main>

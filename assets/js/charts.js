@@ -1,15 +1,10 @@
-function updateTrack(input) {
-  const fraction = (input.valueAsNumber - input.min) / (input.max - input.min);
-  input.style.setProperty('--fill', (100 * fraction) + '%');
-}
-
 // HyDia, PoPETs 2025, Appendix C, Table 12. Membership test on 2^15 subjects.
 // Keep unequal core counts at their actual x coordinates, not equal intervals.
 const cores = [2, 4, 8, 16, 24, 32, 48];
 const hydia = [26.8, 16.2, 11.9, 8.4, 7.5, 7.5, 6.6];
 const hers = [67.3, 37.2, 21.8, 14.6, 11.3, 11.4, 11.0];
 const plot = document.querySelector('#runtime');
-const step = document.querySelector('#core-step');
+const options = document.querySelector('.core-options');
 const x = index => 46 + (cores[index] - 2) * 8.2;
 const y = value => 150 - 1.94 * value;
 
@@ -36,37 +31,39 @@ function drawSeries(values, color) {
   }));
 }
 const dots = [drawSeries(hers, '#3379a3'), drawSeries(hydia, '#7147ba')];
+
+// The controls step through the seven measurements. The chart itself
+// keeps the linear scale so horizontal distance represents added cores.
+const choices = cores.map((core, index) => {
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'radio';
+  input.name = 'cores';
+  input.value = core;
+  input.addEventListener('change', () => showTiming(index));
+  const text = document.createElement('span');
+  text.textContent = core;
+  label.append(input, text);
+  options.append(label);
+  return input;
+});
+
 function showTiming(index) {
-  step.value = cores[index];
-  updateTrack(step);
-  const count = cores[index] + ' cores';
-  document.querySelector('#cores').value = count;
-  document.querySelector('#hydia').value = hydia[index].toFixed(1) + ' s';
-  document.querySelector('#hers').value = hers[index].toFixed(1) + ' s';
-  step.setAttribute('aria-valuetext', count + ', HyDia ' + hydia[index] + ' seconds, HERS ' + hers[index] + ' seconds');
+  choices[index].checked = true;
+  document.querySelector('#cores').textContent = cores[index] + ' cores';
+  document.querySelector('#hydia').textContent = hydia[index].toFixed(1) + ' s';
+  document.querySelector('#hers').textContent = hers[index].toFixed(1) + ' s';
   cursor.setAttribute('x1', x(index));
   cursor.setAttribute('x2', x(index));
   dots.forEach(row => row.forEach((dot,i) => dot.setAttribute('r', i === index ? 5.2 : 3.2)));
 }
 
-function selectPoint(event) {
+// A tap selects a point. Scrolling past the graph never changes the selection.
+plot.addEventListener('click', event => {
   const bounds = plot.getBoundingClientRect();
   const position = (event.clientX - bounds.left) * 440 / bounds.width;
   const distances = cores.map((_, i) => Math.abs(position - x(i)));
   showTiming(distances.indexOf(Math.min(...distances)));
-}
-step.addEventListener('input', () => {
-  const distances = cores.map(count => Math.abs(count - step.valueAsNumber));
-  showTiming(distances.indexOf(Math.min(...distances)));
 });
-step.addEventListener('keydown', event => {
-  const delta = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
-  if (!delta) return;
-  event.preventDefault();
-  const index = cores.indexOf(step.valueAsNumber) + delta;
-  showTiming(Math.max(0, Math.min(cores.length - 1, index)));
-});
-plot.addEventListener('pointermove', selectPoint);
-plot.addEventListener('pointerdown', selectPoint);
-showTiming(Math.max(0, cores.indexOf(step.valueAsNumber)));
+showTiming(cores.indexOf(8));
 document.querySelector('.benchmark').hidden = false;
