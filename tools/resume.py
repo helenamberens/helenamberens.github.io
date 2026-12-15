@@ -63,7 +63,7 @@ def section(name):
     y -= 21
 
 
-def item(name, period, body, url=None):
+def item(name, period, body="", url=None):
     global y
     end = text(left, name, "Bold", 11.1, ink, url)
     x = right - pdfmetrics.stringWidth(period, "Bold", 9.4)
@@ -73,7 +73,7 @@ def item(name, period, body, url=None):
     for line in simpleSplit(body, "Body", 10.5, right - left):
         text(left, line)
         y -= 15.1
-    y -= 8
+    y -= 6
 
 
 text(left, "Helena M. Berens", "Display", 29, ink)
@@ -101,6 +101,7 @@ item("HyDia", "PoPETs 2025",
      "FHE-based Facial Matching with Hybrid Approximations and Diagonalization.",
      "https://petsymposium.org/popets/2025/popets-2025-0146.pdf")
 section("Education and leadership")
+item("Georgia Tech  /  Online Master of Science in Analytics (OMSA)", "In progress")
 item("University of Notre Dame  /  B.S. in Computer Science", "May 2026",
      "Magna cum laude, minor in Ancient Greek. Inducted into Tau Beta Pi and selected for the Transformational Leaders Program.")
 item("Women in Computer Science and Pasquerilla East Hall", "2025 - 2026",
