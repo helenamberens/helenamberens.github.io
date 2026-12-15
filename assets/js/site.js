@@ -129,3 +129,31 @@ photos.addEventListener('scroll', () => {
   const caption = controls.querySelector('span');
   if (slide && caption.textContent !== slide.dataset.caption) caption.textContent = slide.dataset.caption;
 });
+
+// Each demo also works as a standalone link, including without a dialog.
+const demo = document.querySelector('#demo');
+const frame = demo.querySelector('iframe');
+const closeDemo = () => demo.close();
+for (const link of document.querySelectorAll('.launch')) {
+  link.addEventListener('click', event => {
+    if (!demo.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const title = link.querySelector('h3').textContent;
+    document.querySelector('#demo-title').textContent = title;
+    demo.querySelector('a').href = link.href;
+    frame.title = title + ' demo';
+    frame.src = link.href;
+    demo.showModal();
+  });
+}
+frame.addEventListener('load', () => {
+  // Keyboard events inside the frame do not bubble to the portfolio.
+  frame.contentDocument?.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.defaultPrevented) closeDemo();
+  });
+});
+demo.querySelector('button').addEventListener('click', closeDemo);
+demo.addEventListener('click', event => {
+  if (event.target === demo) closeDemo();
+});
+demo.addEventListener('close', () => frame.removeAttribute('src'));

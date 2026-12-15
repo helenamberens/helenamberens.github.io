@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vigenère cipher · Interactive example</title>
+  <link rel="stylesheet" href="cipher.css">
+  <script defer src="cipher.js"></script>
+</head>
+<body>
+  <main>
+    <section class="stage" aria-label="Alphabet wheel">
+      <div class="legend"><span>Input</span><span>Output</span></div>
+      <svg id="wheel" viewBox="-178 -178 356 356" aria-hidden="true">
+        <defs>
+          <linearGradient id="trace" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop stop-color="#8ae2ff"/><stop offset="1" stop-color="#ecacff"/>
+          </linearGradient>
+        </defs>
+        <circle r="171" stroke-dasharray="1 6" class="guide"/>
+        <circle r="160" class="guide"/>
+        <circle r="120" class="guide"/>
+        <circle r="104" stroke-dasharray="2 4" class="guide"/>
+        <circle r="84" class="hub"/>
+        <g id="dial"></g>
+        <path id="trail" pathLength="1" stroke="url(#trace)"/>
+        <circle id="start" r="4" fill="#8ae2ff"/>
+        <circle id="finish" r="5" fill="#ecacff"/>
+        <text id="keytag" y="-34"></text>
+        <text id="source" x="-40" y="14"></text>
+        <path d="M-11 0H11M4 -7L11 0 4 7" stroke="#c6bde6" stroke-width="2.5" fill="none"/>
+        <text id="target" x="40" y="14"></text>
+        <text id="amount" y="46"></text>
+      </svg>
+      <div class="playback">
+        <button id="previous" aria-label="Previous letter"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button id="play" aria-label="Play steps">
+          <svg class="play-icon" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor"/></svg>
+          <svg class="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>
+        </button>
+        <button id="next" aria-label="Next letter"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        <span id="counter"></span>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="title">
+      <header>
+        <h1 id="title">Vigenère cipher</h1>
+        <button id="reset"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Reset</button>
+      </header>
+      <p>Each letter in the key shifts a message letter around the alphabet. The key repeats as needed.</p>
+      <div class="modes" role="group" aria-label="Direction">
+        <button id="encrypt" aria-pressed="true">Encrypt</button>
+        <button id="decrypt" aria-pressed="false">Decrypt</button>
+      </div>
+      <div class="inputs">
+        <label><span id="input-label">Message</span>
+          <input id="message" maxlength="10" value="HELENA" placeholder="HELENA" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="hint">
+        </label>
+        <label>Key
+          <input id="key" maxlength="10" value="LILY" placeholder="LILY" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="hint">
+        </label>
+      </div>
+      <p id="hint">Use up to 10 letters, A–Z, in each field.</p>
+      <div class="transform">
+        <div class="row-names" aria-hidden="true"><span>Input</span><span>Key</span><span>Output</span></div>
+        <div id="columns" role="group" aria-label="Select a letter"></div>
+      </div>
+      <p id="explain" role="status"></p>
+      <p class="footnote">Historical cipher for learning only. Use sample text.</p>
+    </section>
+  </main>
+</body>
+</html>

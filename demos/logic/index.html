@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Logic switchboard · SAT solver demo</title>
+  <link href="logic.css" rel="stylesheet">
+  <script src="logic.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Boolean SAT &nbsp; / &nbsp; Educational demo</p>
+      <h1>Logic switchboard</h1>
+      <p>Flip the switches to satisfy all five clauses. Each clause needs at least one true condition.</p>
+    </header>
+    <div class="workbench">
+      <section class="panel" aria-label="Switches and solver controls">
+        <div class="board">
+          <div class="display">
+            <span class="eyebrow">Inputs</span>
+            <span class="bits" id="bits" aria-hidden="true"></span>
+          </div>
+          <div class="inputs" id="inputs"></div>
+          <svg class="traces" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M50 0v15l25 25h84l16 16v4"/>
+            <path d="M150 0v13l18 18h9l15 15v14"/>
+            <path d="M250 0v13l-18 18h-9l-15 15v14"/>
+            <path d="M350 0v15l-25 25h-84l-16 16v4"/>
+          </svg>
+        </div>
+        <div class="controls">
+          <button id="solve" class="primary" type="button">Solve with DPLL</button>
+          <button id="reset" type="button">Reset</button>
+          <button id="next" type="button">New puzzle</button>
+        </div>
+      </section>
+      <section class="rules" aria-labelledby="clauses">
+        <div class="display">
+          <h2 id="clauses" class="eyebrow">Clauses</h2>
+          <span id="count" role="status"></span>
+        </div>
+        <ul id="rows"></ul>
+      </section>
+    </div>
+    <aside>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 4v16M20 4v4a4 4 0 0 1-4 4H8a4 4 0 0 0-4 4"/>
+        <circle cx="4" cy="4" r="2.4"/><circle cx="4" cy="20" r="2.4"/><circle cx="20" cy="4" r="2.4"/>
+      </svg>
+      <div>
+        <h2 id="title">How DPLL works</h2>
+        <p id="explanation" aria-live="polite">DPLL tries a switch setting, follows any forced choices and backtracks if two clauses disagree.</p>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

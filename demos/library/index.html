@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Reading Room · Library demo</title>
+  <link rel="stylesheet" href="library.css">
+  <script src="library.js" defer></script>
+</head>
+<body>
+  <main>
+    <section id="catalog" aria-labelledby="heading">
+      <header>
+        <h1 id="heading">The Reading Room</h1>
+        <button id="saved" class="pill" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#bookmark"/></svg> Saved <span id="count">0</span>
+        </button>
+      </header>
+      <div class="tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="query" type="search" aria-label="Search by title or author" placeholder="Search titles or authors" autocomplete="off">
+        </label>
+        <select id="sort" aria-label="Sort books">
+          <option value="featured">Featured</option>
+          <option value="title">Title A–Z</option>
+          <option value="author">Author A–Z</option>
+        </select>
+      </div>
+      <p id="status" role="status"></p>
+      <ul id="books"></ul>
+      <div id="empty" hidden>
+        <h2></h2>
+        <p></p>
+        <button class="pill">See all books</button>
+      </div>
+    </section>
+    <section id="details" hidden aria-labelledby="book-title">
+      <button id="back">← Back to books</button>
+      <div class="spread">
+        <div id="jacket"></div>
+        <div>
+          <h2 id="book-title" tabindex="-1"></h2>
+          <p id="author"></p>
+          <p id="synopsis"></p>
+          <button class="pill" id="save-book" aria-pressed="false"></button>
+          <form>
+            <label for="review">My review</label>
+            <textarea id="review" rows="3" maxlength="600" placeholder="What stayed with you?"></textarea>
+            <div class="review-actions">
+              <button class="pill primary" type="submit">Save review</button>
+              <small id="feedback" role="status"></small>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></symbol>
+  </svg>
+</body>
+</html>

@@ -9,12 +9,16 @@
     <meta property="og:title" content="Helena M. Berens">
     <meta property="og:description" content="Quantitative analysis, applied cryptography and a little Ancient Greek.">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="https://adamruns.com/helenamberens.com/assets/img/preview.jpg">
+    <meta property="og:image:alt" content="Helena Berens, quantitative analyst, alongside a geometric bloom">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/webp" href="assets/img/forget-me-not.webp">
     <link rel="preload" href="assets/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/parisienne-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css">
-    <script src="assets/js/site.js" defer></script>
-    <script src="assets/js/charts.js" defer></script>
+    <link rel="stylesheet" href="assets/css/site.css?v=2">
+    <script src="assets/js/site.js?v=2" defer></script>
+    <script src="assets/js/charts.js?v=2" defer></script>
+    <script src="assets/js/bloom.js" defer></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
@@ -24,8 +28,6 @@
       <symbol id="doc" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10ZM13 3v7h7M8 14h8M8 17h5"/></symbol>
       <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
       <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
-      <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15"/></symbol>
-      <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
       <symbol id="github" viewBox="0 0 24 24">
         <path stroke="none" fill="currentColor" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.2-.3-.6-1.5.1-3.1 0 0 1-.4 3.3 1a11.4 11.4 0 0 1 5.9 0c2.2-1.4 3.2-1 3.2-1 .7 1.6.3 2.8.1 3.1.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/>
       </symbol>
@@ -65,15 +67,12 @@
               <a class="social" href="https://www.linkedin.com/in/helena-berens-7b4050259/" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
             </div>
           </div>
-          <figure class="model">
-            <canvas width="1200" height="860" id="density" role="img" aria-label="Joint density of two standard normal variables. Increasing their correlation concentrates probability along the diagonal."></canvas>
-            <figcaption>
-              <span>Bivariate normal</span>
-              <label for="rho">Correlation</label>
-              <input type="range" id="rho" min="-0.9" max="0.9" step="0.01" value="0.55">
-              <output for="rho" id="coefficient" aria-live="off">ρ = 0.55</output>
-            </figcaption>
-          </figure>
+          <div class="kinetic">
+            <canvas id="flower" width="1160" height="1040" aria-hidden="true"></canvas>
+            <button class="motion" aria-label="Pause animation" title="Pause animation" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -83,7 +82,7 @@
             <div class="photos" tabindex="0" aria-label="Graduation photos" role="group">
               <img src="assets/img/graduation.webp" width="1000" height="1500" loading="lazy" data-caption="Class of 2026" alt="Helena in her graduation stole by the campus columns">
               <img src="assets/img/golden-dome.webp" width="1080" height="1440" loading="lazy" data-caption="The Golden Dome" alt="Helena in her cap and gown in front of Notre Dame’s Golden Dome">
-              <img src="assets/img/commencement.webp" width="1104" height="1425" loading="lazy" data-caption="Commencement · AI restoration" alt="Helena receiving her diploma at commencement">
+              <img src="assets/img/commencement.webp" width="1104" height="1425" loading="lazy" data-caption="Commencement" alt="Helena receiving her diploma at commencement">
             </div>
             <div class="bouquet" aria-hidden="true">
               <img class="sprig" alt="" src="assets/img/lupine.webp">
@@ -115,14 +114,17 @@
           <div class="section-heading">
             <p class="label"><span>02</span> Applied cryptography</p>
             <h2 id="research-title">Research <em>&amp; publications</em></h2>
-            <p>At Notre Dame, I worked with Dr. Taeho Jung’s team on fully homomorphic encryption, a way to compute with data while it stays encrypted.</p>
+            <p>Most software has to decrypt data before it can use it. I coauthored two papers with Dr. Taeho Jung’s team on fully homomorphic encryption (FHE), which lets a computer do the math while the data stays encrypted.</p>
           </div>
           <div class="papers">
             <article>
+              <img class="illustration" src="assets/img/elsa.webp" width="1254" height="626" alt="Two encrypted databases contributing to a single calculation" loading="lazy">
               <p class="label">NDSS &nbsp;·&nbsp; 2026</p>
               <h3>Select-Then-Compute</h3>
-              <p class="paper-title">Encrypted Label Selection and Analytics over Distributed Datasets using FHE</p>
-              <p>How can banks check for fraud together without sharing customer records? Our protocol finds matching records across datasets and computes a result while keeping the individual values private.</p>
+              <p class="paper-title">Assessing fraud risk across banks</p>
+              <p>One bank flags a suspicious payment. Another has information that could help assess the risk. How can they combine what they know without exchanging customer histories?</p>
+              <p>We developed ELSA to find records with the same identifier across separate datasets. It runs a model on the encrypted values from those records. The bank gets a risk score without seeing the other bank’s inputs.</p>
+              <p class="result"><strong>63.5 seconds</strong> to process a query on 1.2 million simulated transactions using eight threads and 64-bit identifiers.</p>
               <a class="award" href="https://www.ndss-symposium.org/ndss2026/"><span aria-hidden="true">✧</span> Best Poster Presentation Award <svg aria-hidden="true"><use href="#arrow"/></svg></a>
               <div class="paper-links link-list">
                 <a href="https://eprint.iacr.org/2025/2023">Read paper <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -130,10 +132,14 @@
               </div>
             </article>
             <article>
+              <img class="illustration" src="assets/img/hydia.webp" width="1254" height="626" alt="An abstract facial mesh passing through an encryption layer" loading="lazy">
               <p class="label">PoPETs &nbsp;·&nbsp; 2025</p>
               <h3>HyDia</h3>
-              <p class="paper-title">FHE-based Facial Matching with Hybrid Approximations and Diagonalization</p>
-              <p>Can a system recognize a face without seeing it? HyDia compares encrypted facial features against an encrypted database. It returns matches without revealing the underlying similarity scores.</p>
+              <p class="paper-title">Matching faces without exposing biometrics</p>
+              <p>To check for a duplicate enrollment, a service might compare one face with thousands of others. That usually gives the server access to sensitive biometric data.</p>
+              <p>HyDia compares encrypted facial measurements and checks whether any match is close enough. The service can get a yes or no while the measurements and individual similarity scores stay private.</p>
+              <p class="result"><strong>0.9968 F1 score</strong> in our tests, matching the unencrypted comparison. F1 accounts for both false matches and missed matches.</p>
+              <a href="#timing" class="award">Explore the benchmark <svg aria-hidden="true"><use href="#down"/></svg></a>
               <div class="paper-links link-list">
                 <a href="https://petsymposium.org/popets/2025/popets-2025-0146.pdf">Read paper <svg aria-hidden="true"><use href="#arrow"/></svg></a>
                 <a href="https://github.com/n7koirala/image_matching/tree/1a2f0ab9457a5b1eb4461aa6af8a0ae8ae4a5ac9">View code <svg aria-hidden="true"><use href="#github"/></svg></a>
@@ -141,11 +147,11 @@
             </article>
           </div>
 
-          <figure class="benchmark" hidden>
+          <figure id="timing" class="benchmark" hidden>
             <div>
               <p class="label">HyDia / Benchmark</p>
               <h3>Encrypted search time</h3>
-              <p>How long does it take to check whether a face is in a database of 32,768 subjects? Compare the server time for two methods as the number of CPU cores changes.</p>
+              <p>We timed a search across 32,768 people. With eight CPU cores, HyDia took 11.9 seconds and an earlier method, HERS, took 21.8. Move the slider to see what changed as we added computing power.</p>
               <a class="text-link" href="https://petsymposium.org/popets/2025/popets-2025-0146.pdf#page=18">HyDia, Table 12 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
             <div class="plot">
@@ -202,17 +208,42 @@
           <h2 id="projects-title">Selected <em>projects</em></h2>
         </div>
         <div class="project-list">
-          <a href="https://github.com/hberens/encryption_algorithms">
-            <svg class="project-icon" aria-hidden="true"><use href="#lock"/></svg>
-            <div><h3>Cryptography visualizer</h3><p>A Flask app that walks through how four ciphers encrypt and decrypt text and files, from Vigenère to AES.</p></div>
-            <span class="tech">Python &amp; Flask</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
-          <a href="https://github.com/hberens/web_dev_project/tree/main/feature4/src">
-            <svg class="project-icon" aria-hidden="true"><use href="#book"/></svg>
-            <div><h3>Digital library</h3><p>A shared bookshelf where readers can search for books, write reviews and save their favorites. Built with Alyssa Riter.</p></div>
-            <span class="tech">React &amp; JavaScript</span><svg aria-hidden="true"><use href="#arrow"/></svg>
-          </a>
+          <article>
+            <a href="demos/cipher/" class="launch">
+              <img loading="lazy" src="assets/img/cipher.webp" width="950" height="620" alt="">
+              <h3>Cryptography visualizer</h3>
+              <p>Choose a message and a key, then step through the Vigenère cipher one letter at a time. This demo explores one of the four ciphers in my Flask app.</p>
+              <span class="button primary">Try demo <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+            </a>
+            <a class="source" href="https://github.com/hberens/encryption_algorithms" aria-label="Original cryptography visualizer on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+          </article>
+          <article>
+            <a href="demos/library/" class="launch">
+              <img loading="lazy" src="assets/img/library.webp" width="950" height="620" alt="">
+              <h3>Digital library</h3>
+              <p>Search ten classics, save your favorites and write a review in your browser. This is a small version of the React library I built with Alyssa Riter.</p>
+              <span class="button primary">Try demo <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+            </a>
+            <a class="source" href="https://github.com/hberens/web_dev_project/tree/main/feature4/src" aria-label="Original digital library on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+          </article>
+          <article>
+            <a href="demos/logic/" class="launch">
+              <img loading="lazy" src="assets/img/logic.webp" width="950" height="620" alt="">
+              <h3>Logic switchboard</h3>
+              <p>Can you set four switches so that all five rules hold? Solve it yourself or watch the algorithm from my Python SAT solver test choices and backtrack.</p>
+              <span class="button primary">Try demo <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+            </a>
+            <a class="source" href="https://github.com/hberens/theory_project1_hberens" aria-label="Original SAT solver project on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
+          </article>
         </div>
+        <dialog id="demo" aria-labelledby="demo-title">
+          <div class="toolbar">
+            <strong id="demo-title"></strong>
+            <a target="_blank" rel="noopener" aria-label="Open demo in a new tab" title="Open in a new tab"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <button autofocus aria-label="Close demo" title="Close demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+          </div>
+          <iframe title="Interactive demo"></iframe>
+        </dialog>
       </section>
     </main>
 
