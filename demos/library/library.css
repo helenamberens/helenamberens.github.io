@@ -5,11 +5,11 @@
   font-display: swap;
 }
 :root {
-  --ink: #23223b;
-  --muted: #615d75;
-  --purple: #594695;
+  --ink: light-dark(#23223b, #f6f4ff);
+  --muted: light-dark(#615d75, #c3bfd9);
+  --purple: light-dark(#594695, #c9b8ff);
   color: var(--ink);
-  background: linear-gradient(165deg,#f4f0ff,#fffdf8 60%,#f6f8ff) fixed;
+  background: linear-gradient(165deg,light-dark(#f4f0ff, #241f3c),light-dark(#fffdf8, #171624) 60%,light-dark(#f6f8ff, #151c31)) fixed;
   font: 500 15px/1.45 Nunito, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -19,7 +19,7 @@ button, input, select, textarea { color: inherit; font: inherit; }
 button { background: none; padding: 0; border: none; cursor: pointer; }
 button, select { font-weight: 700; }
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 3px solid #7452b9;
+  outline: 3px solid light-dark(#7452b9, #d4baff);
   outline-offset: 3px;
 }
 header, .tools, .review-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -29,15 +29,15 @@ h1, h2 { font: 500 clamp(26px,4vw,38px)/1.15 Georgia,serif; letter-spacing: -.03
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 1px solid #d9d4eb;
-  background: #ffffffd9;
+  border: 1px solid light-dark(#d9d4eb, #514c70);
+  background: light-dark(#ffffffd9, #292740);
   border-radius: 10px;
   color: var(--purple);
   padding: 8px 13px;
   min-height: 40px;
   white-space: nowrap;
 }
-.pill[aria-pressed=true], .primary { background: var(--purple); border-color: var(--purple); color: white; }
+.pill[aria-pressed=true], .primary { background: var(--purple); border-color: var(--purple); color: light-dark(white, #211742); }
 .pill svg, .quick-save svg, .search svg {
   width: 18px;
   height: 18px;
@@ -48,11 +48,12 @@ h1, h2 { font: 500 clamp(26px,4vw,38px)/1.15 Georgia,serif; letter-spacing: -.03
   fill: none;
 }
 [aria-pressed=true] svg { fill: currentColor; }
-#count { min-width: 1.6em; font-size: .85em; padding: 1px 5px; border-radius: 6px; background: #eee9ff; color: var(--purple); }
+#count { min-width: 1.6em; font-size: .85em; padding: 1px 5px; border-radius: 6px; background: light-dark(#eee9ff, #3b325b); color: var(--purple); }
 .tools { margin: 18px 0 14px; }
 .search { position: relative; flex: 1; min-width: 0; }
 .search svg { position: absolute; left: 13px; top: 12px; color: var(--muted); pointer-events: none; }
-input, select, textarea { background: #fff; border: 1px solid #d8d6e5; border-radius: 10px; width: 100%; }
+input, select, textarea { background: light-dark(#fff, #25233a); border: 1px solid light-dark(#d8d6e5, #666082); border-radius: 10px; width: 100%; }
+input::placeholder, textarea::placeholder { color: var(--muted); }
 input, select { height: 42px; padding: 0 10px; }
 input { padding-left: 40px; }
 select { cursor: pointer; width: auto; font-size: .94rem; }
@@ -74,7 +75,7 @@ li { position: relative; container-type: inline-size; }
 .caption { display: block; overflow-wrap: anywhere; margin-right: 32px; font-size: 1rem; font-weight: 770; line-height: 1.25; }
 .writer { display: block; color: var(--muted); font-size: .86rem; font-weight: 530; margin-top: 4px; }
 .quick-save { position: absolute; top: calc(145cqw + 22px); right: -5px; transform: translateY(-50%); width: 34px; height: 34px; min-height: 0; border-radius: 50%; border: 0; padding: 0; }
-.quick-save[aria-pressed=true] { background: #e9e3fc; }
+.quick-save[aria-pressed=true] { background: light-dark(#e9e3fc, #483b6e); }
 #empty { text-align: center; padding: 50px 0; }
 #empty p { margin: 12px 0 20px; color: var(--muted); }
 #back { color: var(--purple); padding-block: 7px; margin-bottom: 20px; }
@@ -82,7 +83,7 @@ li { position: relative; container-type: inline-size; }
 #book-title { outline: none; }
 #author { color: var(--purple); margin-top: 7px; font-weight: 720; }
 #synopsis { line-height: 1.65; margin: 16px 0; max-width: 54ch; }
-form { margin-top: 21px; border-top: 1px solid #ded9e9; padding-top: 18px; }
+form { margin-top: 21px; border-top: 1px solid light-dark(#ded9e9, #454260); padding-top: 18px; }
 form label { font-weight: 730; }
 textarea { display: block; resize: vertical; padding: 11px; margin: 8px 0 14px; }
 small { color: var(--muted); text-align: right; }

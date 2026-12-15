@@ -6,7 +6,9 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const {PI, sin, cos} = Math;
   const turns = 2 * PI;
-  const ink = ['#6046bb', '#8a53cf', '#6372df', '#4197d8'];
+  const lightInk = ['#6046bb', '#8a53cf', '#6372df', '#4197d8'];
+  const darkInk = ['#bca2ff', '#df9bff', '#96aaff', '#74d7ff'];
+  let currentTime = .3;
   const target = {x: 0, y: 0};
   const duration = 4500;
   let xTilt = 0, yTilt = 0, start = 0, lastFrame = 0;
@@ -20,6 +22,9 @@
   }
 
   function draw(time) {
+    currentTime = time;
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const ink = dark ? darkInk : lightInk;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.save();
     ctx.translate(580, 534 + sin(time * .9) * 9);
@@ -42,7 +47,7 @@
       ctx.rotate(phase);
       ctx.beginPath();
       ctx.ellipse(0, 0, 511, 254 + 89 * i, 0, 0, turns);
-      ctx.strokeStyle = '#7767c64a';
+      ctx.strokeStyle = dark ? '#b4acff60' : '#7767c64a';
       ctx.stroke();
       for (let j = 0; j < 4; j++) {
         const a = j * 1.54 - phase * 2.7;
@@ -76,9 +81,9 @@
         };
         const end = curve(1,0);
         const paint = ctx.createLinearGradient(0,0,...end);
-        paint.addColorStop(0, '#5840be8c');
+        paint.addColorStop(0, dark ? '#6043c98c' : '#5840be8c');
         paint.addColorStop(.6, color + '3a');
-        paint.addColorStop(1, '#ffffff48');
+        paint.addColorStop(1, dark ? color + '10' : '#ffffff48');
         ctx.beginPath();
         for (let j = 0; j <= 42; j++) ctx.lineTo(...curve(j/42, -1));
         for (let j = 42; j >= 0; j--) ctx.lineTo(...curve(j/42, 1));
@@ -145,6 +150,7 @@
     requestFrame();
   });
   reduced.addEventListener('change', update);
+  document.addEventListener('themechange', () => draw(currentTime));
   document.addEventListener('visibilitychange', update);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {

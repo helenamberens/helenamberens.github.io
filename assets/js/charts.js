@@ -17,20 +17,20 @@ function svgNode(tag, attrs, label = '') {
 }
 
 for (const time of [0, 20, 40, 60]) {
-  svgNode('line', {x1: 42, x2: 430, y1: y(time), y2: y(time), stroke: '#cdcee3'});
+  svgNode('line', {x1: 42, x2: 430, y1: y(time), y2: y(time), stroke: 'var(--grid)'});
   svgNode('text', {x: 33, y: y(time) + 4, 'text-anchor': 'end'}, time + 's');
 }
 
 cores.forEach((core, i) => svgNode('text', {x: x(i), y: 171, 'text-anchor': 'middle'}, core));
-const cursor = svgNode('line', {y1: 11, y2: 151, stroke: '#726491', 'stroke-dasharray': '3 3'});
+const cursor = svgNode('line', {y1: 11, y2: 151, stroke: 'var(--cursor)', 'stroke-dasharray': '3 3'});
 function drawSeries(values, color) {
   const points = values.map((v,i) => x(i) + ',' + y(v)).join(' ');
   svgNode('polyline', {points, stroke: color, 'stroke-width': 2.5});
   return values.map((v,i) => svgNode('circle', {
-    cx: x(i), cy: y(v), r: 3.2, fill: color, stroke: 'white', 'stroke-width': 1.2
+    cx: x(i), cy: y(v), r: 3.2, fill: color, stroke: 'var(--paper)', 'stroke-width': 1.2
   }));
 }
-const dots = [drawSeries(hers, '#3379a3'), drawSeries(hydia, '#7147ba')];
+const dots = [drawSeries(hers, 'var(--hers)'), drawSeries(hydia, 'var(--hydia)')];
 
 // The controls step through the seven measurements. The chart itself
 // keeps the linear scale so horizontal distance represents added cores.

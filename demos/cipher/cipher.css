@@ -5,11 +5,12 @@
   font-display: swap;
 }
 :root {
-  --violet: #5945a0;
+  --surface: light-dark(white, #24223a);
+  --violet: light-dark(#5945a0, #c9b8ff);
   --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   font: 500 15px/1.5 Nunito, sans-serif;
-  color: #26223f;
-  background: #faf9ff;
+  color: light-dark(#26223f, #f6f4ff);
+  background: light-dark(#faf9ff, #19182b);
 }
 * { box-sizing: border-box; }
 body, h1, p { margin: 0; }
@@ -28,7 +29,7 @@ button {
   transition: background .15s, color .15s;
 }
 button:disabled { opacity: .45; cursor: default; }
-:focus-visible { outline: 3px solid #826bcc; outline-offset: 2px; }
+:focus-visible { outline: 3px solid light-dark(#826bcc, #c9b8ff); outline-offset: 2px; }
 button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .stage {
   display: flex;
@@ -74,36 +75,36 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 h1 { font-size: clamp(23px, 3.3vw, 34px); line-height: 1.15; letter-spacing: -.04em; font-weight: 760; }
 #reset { padding: 8px; color: var(--violet); font-size: 14px; gap: 6px; }
 #reset svg { width: 15px; }
-#reset:hover { background: #ece9fd; }
-header + p { margin: 10px 0 18px; color: #534f6d; }
-.modes { display: flex; padding: 4px; background: #ebe8f7; border-radius: 12px; }
-.modes button { flex: 1; min-height: 36px; color: #50476a; }
-.modes button[aria-pressed="true"] { background: #5843a0; color: white; box-shadow: 0 2px 5px #31207222; }
+#reset:hover { background: light-dark(#ece9fd, #393253); }
+header + p { margin: 10px 0 18px; color: light-dark(#534f6d, #cdcae2); }
+.modes { display: flex; padding: 4px; background: light-dark(#ebe8f7, #302d47); border-radius: 12px; }
+.modes button { flex: 1; min-height: 36px; color: light-dark(#50476a, #e0daf9); }
+.modes button[aria-pressed="true"] { background: light-dark(#5843a0, #c1afff); color: light-dark(white, #211742); box-shadow: 0 2px 5px #31207222; }
 .inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 19px; }
 label { font-size: 14px; font-weight: 720; }
 input {
   display: block; min-width: 0; width: 100%; margin-top: 5px;
   font: 600 16px var(--mono); letter-spacing: .045em;
-  border: 1px solid #d2cde7; background: white;
+  border: 1px solid light-dark(#d2cde7, #666082); background: var(--surface);
   border-radius: 9px; padding: 12px;
 }
-#hint, .footnote { font-size: 12px; color: #635d7c; }
+#hint, .footnote { font-size: 12px; color: light-dark(#635d7c, #bcb5d6); }
 #hint { margin-top: 6px; }
 .transform {
   display: flex; gap: 10px;
-  background: white; border-radius: 14px; border: 1px solid #dedaf1;
+  background: var(--surface); border-radius: 14px; border: 1px solid light-dark(#dedaf1, #494562);
   padding: 14px; margin-top: 20px;
 }
 .row-names, #columns button { display: grid; grid-template-rows: repeat(3, 29px); align-items: center; }
-.row-names { font: 600 12px Nunito, sans-serif; color: #544f6b; }
+.row-names { font: 600 12px Nunito, sans-serif; color: light-dark(#544f6b, #c9c5df); }
 #columns { flex: 1; display: flex; justify-content: space-evenly; align-items: center; min-width: 0; }
 #columns button { flex: 1; max-width: 42px; font: 600 16px var(--mono); }
-#columns button:hover { background: #f3f1fe; }
-#columns button span:nth-child(2) { font-size: 13px; color: #726299; }
-#columns button span:last-child { color: #6245b2; font-weight: 800; }
-#columns button[aria-pressed="true"] { background: #ece8ff; box-shadow: inset 0 0 0 1px #c6bbf6; }
+#columns button:hover { background: light-dark(#f3f1fe, #36314e); }
+#columns button span:nth-child(2) { font-size: 13px; color: light-dark(#726299, #b3a9d5); }
+#columns button span:last-child { color: light-dark(#6245b2, #cdbbff); font-weight: 800; }
+#columns button[aria-pressed="true"] { background: light-dark(#ece8ff, #423762); box-shadow: inset 0 0 0 1px light-dark(#c6bbf6, #8b7ec2); }
 #explain { margin: 12px 0 18px; font-size: 14px; font-weight: 680; color: var(--violet); min-height: 1.5em; }
-.footnote { border-top: 1px solid #dedaf0; padding-top: 12px; }
+.footnote { border-top: 1px solid light-dark(#dedaf0, #44405e); padding-top: 12px; }
 @media (max-width: 815px) {
   .workspace { padding: 22px 18px; }
   .inputs { gap: 9px; }

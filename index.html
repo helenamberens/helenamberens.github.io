@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Helena M. Berens — Quantitative Data Analyst &amp; Cryptography Researcher</title>
     <meta name="description" content="Helena Berens is a quantitative data analyst at Bank of America in Charlotte, NC. Explore her work in financial stress testing and applied cryptography.">
+    <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#fbf8ff">
+    <script src="assets/js/theme.js"></script>
     <meta property="og:title" content="Helena M. Berens">
     <meta property="og:description" content="Financial stress testing at Bank of America and applied cryptography research at Notre Dame.">
     <meta property="og:type" content="website">
@@ -15,14 +17,17 @@
     <link rel="icon" type="image/webp" href="assets/img/forget-me-not.webp">
     <link rel="preload" href="assets/fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/parisienne-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=6">
+    <link rel="stylesheet" href="assets/css/site.css?v=7">
     <script src="assets/js/site.js?v=6" defer></script>
-    <script src="assets/js/charts.js?v=6" defer></script>
-    <script src="assets/js/bloom.js?v=3" defer></script>
+    <script src="assets/js/charts.js?v=7" defer></script>
+    <script src="assets/js/bloom.js?v=4" defer></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="theme-system" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></symbol>
+      <symbol id="theme-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5M20.5 12H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></symbol>
+      <symbol id="theme-dark" viewBox="0 0 24 24"><path d="M20.8 14A9.2 9.2 0 0 1 10 3.2 9.2 9.2 0 1 0 20.8 14Z"/><path d="M17 3v6m-3-3h6"/></symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
       <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
       <symbol id="doc" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10ZM13 3v7h7M8 14h8M8 17h5"/></symbol>
@@ -47,7 +52,18 @@
           <a href="#research">Research</a>
           <a href="#projects">Projects</a>
         </nav>
-        <a href="#contact" class="contact-link button secondary">Get in touch <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div class="nav-actions">
+          <a href="#contact" class="contact-link button secondary">Get in touch <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <label class="theme-picker" hidden>
+            <svg aria-hidden="true"><use href="#theme-system"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></svg>
+            <select id="theme" aria-label="Color theme">
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+        </div>
         <button type="button" class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation" hidden><span></span><span></span></button>
       </div>
     </header>
@@ -211,8 +227,11 @@
         </div>
         <div class="project-list">
           <article>
-            <a href="demos/cipher/" class="launch">
-              <img loading="lazy" src="assets/img/cipher.webp" width="950" height="620" alt="">
+            <a href="demos/cipher/?v=2" class="launch">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/img/cipher-dark.webp">
+                <img loading="lazy" src="assets/img/cipher.webp" width="950" height="620" alt="">
+              </picture>
               <h3>Cryptography visualizer</h3>
               <p>Choose a message and a key, then step through the Vigenère cipher one letter at a time. This demo explores one of the four ciphers in my Flask app.</p>
               <span class="button primary">Try demo <svg aria-hidden="true"><use href="#arrow"/></svg></span>
@@ -220,8 +239,11 @@
             <a class="source" href="https://github.com/hberens/encryption_algorithms" aria-label="Original cryptography visualizer on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
           </article>
           <article>
-            <a href="demos/library/" class="launch">
-              <img loading="lazy" src="assets/img/library.webp" width="950" height="620" alt="">
+            <a href="demos/library/?v=2" class="launch">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/img/library-dark.webp">
+                <img loading="lazy" src="assets/img/library.webp" width="950" height="620" alt="">
+              </picture>
               <h3>Digital library</h3>
               <p>Search ten classics, save your favorites and write a review in your browser. This is a small version of the React library I built with Alyssa Riter.</p>
               <span class="button primary">Try demo <svg aria-hidden="true"><use href="#arrow"/></svg></span>
@@ -229,8 +251,11 @@
             <a class="source" href="https://github.com/hberens/web_dev_project/tree/main/feature4/src" aria-label="Original digital library on GitHub"><svg aria-hidden="true"><use href="#github"/></svg> GitHub</a>
           </article>
           <article>
-            <a href="demos/logic/" class="launch">
-              <img loading="lazy" src="assets/img/logic.webp" width="950" height="620" alt="">
+            <a href="demos/logic/?v=4" class="launch">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/img/logic-dark.webp">
+                <img loading="lazy" src="assets/img/logic.webp" width="950" height="620" alt="">
+              </picture>
               <h3>Logic switchboard</h3>
               <p>Can you set four switches so that all five rules hold? Solve it yourself or watch the algorithm from my Python SAT solver test choices and backtrack.</p>
               <span class="button primary">Try demo <svg aria-hidden="true"><use href="#arrow"/></svg></span>
